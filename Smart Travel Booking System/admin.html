@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1c326b;
+            --secondary: #d84e55;
+            --bg: #f4f6fa;
+            --sidebar-bg: #ffffff;
+            --text-main: #2b2b3c;
+            --text-muted: #7e7e8c;
+            --border: #e4e4eb;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 24px;
+            margin-bottom: 40px;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 16px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-link.active {
+            box-shadow: 0 4px 15px rgba(28, 50, 107, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .topbar {
+            height: 80px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        .topbar-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+        
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .dashboard-content {
+            padding: 40px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .bg-bus { background: #d84e55; }
+        .bg-train { background: #1c326b; }
+        .bg-hotel { background: #f5a623; }
+        .bg-metro { background: #0b9e43; }
+
+        .stat-info h4 {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .stat-info h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Recent Bookings Table */
+        .table-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .status.confirmed { background: #d5f7dc; color: #088235; }
+        .status.pending { background: #fef0d8; color: #df941b; }
+        .status.cancelled { background: #fce8e8; color: #c63a40; }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-globe-americas"></i> Smart<span>Travel</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-bus"></i> Bus Bookings</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-train"></i> Train Bookings</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-hotel"></i> Hotel Bookings</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-subway"></i> Metro Bookings</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-users"></i> Users</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="index.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">Overview Dashboard</div>
+            <div class="user-profile">
+                <span>Admin User</span>
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=1c326b&color=fff" alt="Admin">
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-bus"><i class="fas fa-bus"></i></div>
+                    <div class="stat-info">
+                        <h4>Total Bus Tickets</h4>
+                        <h2>1,245</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-train"><i class="fas fa-train"></i></div>
+                    <div class="stat-info">
+                        <h4>Total Train Tickets</h4>
+                        <h2>3,892</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-hotel"><i class="fas fa-hotel"></i></div>
+                    <div class="stat-info">
+                        <h4>Hotel Reservations</h4>
+                        <h2>856</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-metro"><i class="fas fa-subway"></i></div>
+                    <div class="stat-info">
+                        <h4>Metro Passes</h4>
+                        <h2>5,210</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h2>Recent Bookings</h2>
+                    <button style="padding: 8px 16px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">View All</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Service</th>
+                            <th>Details</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TR-10293</td>
+                            <td>Rahul Sharma</td>
+                            <td><i class="fas fa-train text-train"></i> Train</td>
+                            <td>NDLS to MAS (2A)</td>
+                            <td>22 Mar 2026</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#HT-99212</td>
+                            <td>Priya Patel</td>
+                            <td><i class="fas fa-hotel text-hotel"></i> Hotel</td>
+                            <td>Taj Mahal Palace, Mumbai</td>
+                            <td>24 Mar 2026</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>#BS-45012</td>
+                            <td>Amit Kumar</td>
+                            <td><i class="fas fa-bus text-bus"></i> Bus</td>
+                            <td>Gandhipuram to Chennai</td>
+                            <td>23 Mar 2026</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#MT-11029</td>
+                            <td>Sneha Gupta</td>
+                            <td><i class="fas fa-subway text-metro"></i> Metro</td>
+                            <td>Delhi Metro Monthly Pass</td>
+                            <td>22 Mar 2026</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
