@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Boarding and Dropping Points</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d84e55;
+            --bg: #f4f5f8;
+            --text-main: #2b2b3c;
+            --text-muted: #7e7e8c;
+            --border: #e4e4eb;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding-bottom: 120px; /* Space for sticky footer */
+        }
+
+        /* Top Navigation Header */
+        .header-top {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+        .close-btn:hover { color: var(--primary); }
+
+        .route { display: flex; align-items: center; gap: 10px; }
+        .route i { color: var(--text-muted); font-size: 14px; }
+
+        .offer-tag {
+            background: #ffeb3b;
+            color: #8c7300;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        /* Stepper */
+        .stepper {
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .step {
+            padding-bottom: 15px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-muted);
+            position: relative;
+        }
+        .step.active {
+            color: var(--primary);
+        }
+        .step.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Main Content Layout */
+        .points-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .point-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .point-card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .point-card-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .point-card-header p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .points-list {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+
+        .point-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0f2f5;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .point-item:last-child { border-bottom: none; }
+        .point-item:hover { background: #f8f9fc; }
+        
+        .point-item.selected {
+            background: #fdf2f2;
+        }
+
+        .point-details {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .point-time {
+            display: flex;
+            flex-direction: column;
+            width: 50px;
+        }
+        .point-time strong { font-size: 16px; font-weight: 600; color: var(--text-main); }
+        .point-time span { font-size: 11px; color: var(--primary); margin-top: 2px; font-weight: 500;}
+
+        .point-text {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .point-text strong {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .point-text span {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        
+        .selected-badge {
+            background: #bbf7d0;
+            color: #166534;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+            width: fit-content;
+        }
+
+        .point-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .point-item.selected .point-radio {
+            border-color: var(--primary);
+        }
+        
+        .point-item.selected .point-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        /* Sticky Footer */
+        .footer-cta {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deal-banner {
+            background: #fbbf24;
+            color: #78350f;
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .deal-banner i { color: #dc2626; }
+
+        .footer-action-area {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .pricing-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .seat-count {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        
+        .price-details {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .strike-price {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .final-price {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .price-details i {
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .btn-fill-details {
+            background: #de4752;
+            color: white;
+            padding: 15px 60px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-fill-details:hover {
+            background: #cc3e47;
+            transform: translateY(-2px);
+        }
+        
+        /* Custom scrollbar for lists */
+        .points-list::-webkit-scrollbar { width: 6px; }
+        .points-list::-webkit-scrollbar-track { background: transparent; }
+        .points-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="header-left">
+            <a href="seat-selection.html" class="close-btn"><i class="fas fa-arrow-left"></i></a>
+            <div class="route">
+                <span>Gandhipuram</span>
+                <i class="fas fa-arrow-right"></i>
+                <span>Chennai</span>
+            </div>
+        </div>
+        <div class="offer-tag">Exclusive ₹150 OFF</div>
+    </header>
+
+    <div class="stepper">
+        <div class="step">1. Select seats</div>
+        <div class="step active">2. Board/Drop point</div>
+        <div class="step">3. Passenger Info</div>
+    </div>
+
+    <div class="points-container">
+        
+        <!-- Boarding Points -->
+        <div class="point-card">
+            <div class="point-card-header">
+                <h2>Boarding points</h2>
+                <p>Gandhipuram</p>
+            </div>
+            <div class="points-list" id="boardingList">
+                
+                <div class="point-item selected">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>21:05</strong>
+                        </div>
+                        <div class="point-text">
+                            <strong>Gandhipuram</strong>
+                            <span>In Front Of Tamilnadu Hotel</span>
+                            <div class="selected-badge">Your selected Boarding Point(s)</div>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>19:55</strong>
+                        </div>
+                        <div class="point-text">
+                            <strong>Kumaraguru KCT</strong>
+                            <span>Free dinner at hotel jothi Grand timing 7 to 7.30pm Infront of kct teck park gate</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>20:01</strong>
+                        </div>
+                        <div class="point-text">
+                            <strong>Sankara College</strong>
+                            <span>Infront Of bharat Petrol Bunk</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>20:10</strong>
+                        </div>
+                        <div class="point-text">
+                            <strong>Don Bosco</strong>
+                            <span>Infront Of School Gate</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>20:15</strong>
+                        </div>
+                        <div class="point-text">
+                            <strong>Martin apartment</strong>
+                            <span>in front of apartment</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropping Points -->
+        <div class="point-card">
+            <div class="point-card-header">
+                <h2>Dropping points</h2>
+                <p>Koyambedu</p>
+            </div>
+            <div class="points-list" id="droppingList">
+                
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>04:20</strong>
+                            <span>23 Mar</span>
+                        </div>
+                        <div class="point-text">
+                            <strong>Melmaruvathur</strong>
+                            <span>Kovil Bus Stop Melmaruvathur</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>04:35</strong>
+                            <span>23 Mar</span>
+                        </div>
+                        <div class="point-text">
+                            <strong>Madurathakam</strong>
+                            <span>Erikarai Bus Stop Madurathakam</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>04:50</strong>
+                            <span>23 Mar</span>
+                        </div>
+                        <div class="point-text">
+                            <strong>Chengalpet</strong>
+                            <span>Chengapet Govt Hospital</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>05:15</strong>
+                            <span>23 Mar</span>
+                        </div>
+                        <div class="point-text">
+                            <strong>Thiruporur</strong>
+                            <span>Murugan Temple Bus Stop</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>05:20</strong>
+                            <span>23 Mar</span>
+                        </div>
+                        <div class="point-text">
+                            <strong>Ssn College</strong>
+                            <span>OPP TO SSN COLLEGE OMR</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+
+                <div class="point-item">
+                    <div class="point-details">
+                        <div class="point-time">
+                            <strong>05:25</strong>
+                            <span>23 Mar</span>
+                        </div>
+                        <div class="point-text">
+                            <strong>Kelambakkam</strong>
+                            <span>Indian Oil Petrol Bunk</span>
+                        </div>
+                    </div>
+                    <div class="point-radio"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sticky Footer CTA -->
+    <div class="footer-cta">
+        <div class="deal-banner">
+            <i class="fas fa-certificate"></i> Exclusive deal applied • <strong>₹100 saved</strong>
+        </div>
+        <div class="footer-action-area">
+            <div class="pricing-info">
+                <div class="seat-count">1 seat</div>
+                <div class="price-details">
+                    <span class="strike-price">₹2,229</span>
+                    <span class="final-price">₹2,129</span>
+                    <i class="far fa-plus-square"></i>
+                </div>
+            </div>
+            <button class="btn-fill-details" onclick="window.location.href='passenger-info.html'">Fill passenger details</button>
+        </div>
+    </div>
+
+    <!-- Script for radio selection interaction & dynamic pricing -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const seats = parseInt(sessionStorage.getItem('selectedSeats')) || 1;
+            const total = parseInt(sessionStorage.getItem('totalAmount')) || 2129;
+            
+            document.querySelector('.seat-count').textContent = `${seats} seat${seats > 1 ? 's' : ''}`;
+            document.querySelector('.final-price').textContent = `₹${total}`;
+            
+            const strikePrice = total + (100 * seats);
+            document.querySelector('.strike-price').textContent = `₹${strikePrice}`;
+            
+            const dealBannerStrong = document.querySelector('.deal-banner strong');
+            if (dealBannerStrong) {
+                dealBannerStrong.textContent = `₹${100 * seats} saved`;
+            }
+        });
+
+        function setupRadioList(listId) {
+            const list = document.getElementById(listId);
+            const items = list.querySelectorAll('.point-item');
+            
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remove selected class from all items in this list
+                    items.forEach(i => {
+                        i.classList.remove('selected');
+                        const badge = i.querySelector('.selected-badge');
+                        if(badge) badge.remove();
+                    });
+                    
+                    // Add selected class to clicked item
+                    item.classList.add('selected');
+                    
+                    // Add badge if it's boarding point, for dropping point maybe different text but design 
+                    // didn't strictly show a badge for dropping, but let's replicate logic if needed.
+                    if (listId === 'boardingList') {
+                        const pointText = item.querySelector('.point-text');
+                        const badge = document.createElement('div');
+                        badge.className = 'selected-badge';
+                        badge.textContent = 'Your selected Boarding Point(s)';
+                        pointText.appendChild(badge);
+                    }
+                });
+            });
+        }
+
+        setupRadioList('boardingList');
+        setupRadioList('droppingList');
+    </script>
+</body>
+</html>

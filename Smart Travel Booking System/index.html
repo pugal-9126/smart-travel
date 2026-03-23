@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Navigation - Bus, Train, Hotel, Metro</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="theme-bus">
+
+    <!-- Global Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i> Smart<span>Travel</span>
+            </div>
+            
+            <div class="nav-right">
+                <a href="mainpage.html" class="nav-link"><i class="fas fa-suitcase-rolling"></i> My Trips</a>
+                <a href="#" class="nav-link btn-login" id="loginBtn">Login / Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero -->
+    <main class="hero-section">
+        <div class="bg-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Your Journey Starts Here</h1>
+            <p class="hero-subtitle">Book tickets and stays with a seamless experience across all modes of travel.</p>
+        </div>
+
+        <!-- Service Tabs -->
+        <div class="service-tabs">
+            <div class="tab-item active" data-target="bus">
+                <i class="fas fa-bus"></i>
+                <span>Bus</span>
+            </div>
+            <div class="tab-item" data-target="train">
+                <i class="fas fa-train"></i>
+                <span>Train</span>
+            </div>
+            <div class="tab-item" data-target="hotel">
+                <i class="fas fa-hotel"></i>
+                <span>Hotel</span>
+            </div>
+            <div class="tab-item" data-target="metro">
+                <i class="fas fa-subway"></i>
+                <span>Metro</span>
+            </div>
+        </div>
+
+        <!-- Search Forms Wrapper -->
+        <div class="search-wrapper">
+            
+            <!-- BUS SEARCH -->
+            <div class="search-panel active" id="panel-bus">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-map-marker-alt icon-left text-bus"></i>
+                        <div class="input-block">
+                            <label>From</label>
+                            <input type="text" placeholder="Leaving from" value="Gandhipuram">
+                        </div>
+                    </div>
+                    <div class="swap-btn"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="search-box">
+                        <i class="fas fa-map-pin icon-left text-bus"></i>
+                        <div class="input-block">
+                            <label>To</label>
+                            <input type="text" placeholder="Going to" value="Chennai">
+                        </div>
+                    </div>
+                    <div class="search-box date-box">
+                        <i class="far fa-calendar-alt icon-left text-bus"></i>
+                        <div class="input-block">
+                            <label>Date of Journey</label>
+                            <input type="date" value="2026-03-22">
+                        </div>
+                    </div>
+                    <button class="btn-search btn-bus">Search Buses</button>
+                </div>
+            </div>
+
+            <!-- TRAIN SEARCH -->
+            <div class="search-panel" id="panel-train">
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-map-marker-alt icon-left text-train"></i>
+                        <div class="input-block">
+                            <label>From Station</label>
+                            <input type="text" placeholder="E.g. NDLS">
+                        </div>
+                    </div>
+                    <div class="swap-btn"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="search-box">
+                        <i class="fas fa-map-pin icon-left text-train"></i>
+                        <div class="input-block">
+                            <label>To Station</label>
+                            <input type="text" placeholder="E.g. MAS">
+                        </div>
+                    </div>
+                    <div class="search-box date-box">
+                        <i class="far fa-calendar-alt icon-left text-train"></i>
+                        <div class="input-block">
+                            <label>Travel Date</label>
+                            <input type="date" value="2026-03-22">
+                        </div>
+                    </div>
+                    <div class="search-box class-box">
+                        <i class="fas fa-chair icon-left text-train"></i>
+                        <div class="input-block">
+                            <label>Class</label>
+                            <select>
+                                <option>All Classes</option>
+                                <option>Sleeper (SL)</option>
+                                <option>AC 3 Tier (3A)</option>
+                                <option>AC 2 Tier (2A)</option>
+                                <option>AC First Class (1A)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-search btn-train">Find Trains</button>
+                </div>
+            </div>
+
+            <!-- HOTEL SEARCH -->
+            <div class="search-panel" id="panel-hotel">
+                <div class="search-container">
+                    <div class="search-box destination-box">
+                        <i class="fas fa-bed icon-left text-hotel"></i>
+                        <div class="input-block">
+                            <label>City or Property</label>
+                            <input type="text" placeholder="Where do you want to stay?">
+                        </div>
+                    </div>
+                    <div class="search-box date-box">
+                        <i class="far fa-calendar-check icon-left text-hotel"></i>
+                        <div class="input-block">
+                            <label>Check-In</label>
+                            <input type="date" value="2026-03-22">
+                        </div>
+                    </div>
+                    <div class="search-box date-box">
+                        <i class="far fa-calendar-times icon-left text-hotel"></i>
+                        <div class="input-block">
+                            <label>Check-Out</label>
+                            <input type="date" value="2026-03-24">
+                        </div>
+                    </div>
+                    <div class="search-box guest-box">
+                        <i class="fas fa-user-friends icon-left text-hotel"></i>
+                        <div class="input-block">
+                            <label>Guests & Rooms</label>
+                            <div class="guest-selector">
+                                <span>2 Guests, 1 Room</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-search btn-hotel">Search Hotels</button>
+                </div>
+            </div>
+
+            <!-- METRO SEARCH -->
+            <div class="search-panel" id="panel-metro">
+                <div class="search-container metro-container">
+                    <div class="search-box">
+                        <i class="fas fa-subway icon-left text-metro"></i>
+                        <div class="input-block">
+                            <label>Departing Station</label>
+                            <input type="text" placeholder="Select City & Station">
+                        </div>
+                    </div>
+                    <div class="search-box line-symbol">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-subway icon-left text-metro"></i>
+                        <div class="input-block">
+                            <label>Arrival Station</label>
+                            <input type="text" placeholder="Select Station">
+                        </div>
+                    </div>
+                    <button class="btn-search btn-metro">Find Route & Fare</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Content Sections below Search feature -->
+    <section class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Secure Bookings</h3>
+            <p>Your payments and data are 100% encrypted and safe.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <h3>24/7 Support</h3>
+            <p>Our travel experts are ready to assist you anywhere, anytime.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-tags"></i></div>
+            <h3>Best Deals</h3>
+            <p>Get exclusive discounts across buses, trains, and hotels.</p>
+        </div>
+    </section>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to manage your bookings and trips.</p>
+            </div>
+            <form class="modal-form">
+                <div class="input-block">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="hello@example.com" required style="border-bottom: 2px solid var(--border-color); padding: 5px 0;">
+                </div>
+                <div class="input-block" style="margin-top: 15px;">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required style="border-bottom: 2px solid var(--border-color); padding: 5px 0;">
+                </div>
+                <button type="submit" class="btn-search" style="width: 100%; margin-top: 25px; border-radius: 25px;">Login</button>
+            </form>
+            <div class="modal-footer" style="margin-top: 20px; text-align: center; font-size: 14px; color: var(--text-muted); font-weight: 500;">
+                Don't have an account? <a href="#" style="color: var(--primary-color); font-weight: 700;">Sign Up</a>
+            </div>
+            <div class="modal-footer" style="margin-top: 10px; text-align: center; font-size: 14px; color: var(--text-muted); font-weight: 500;">
+                Admin Access? <a href="admin.html" style="color: var(--primary-color); font-weight: 700;">Go to Admin Panel</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

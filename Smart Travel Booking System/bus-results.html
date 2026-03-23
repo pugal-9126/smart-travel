@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Search Results - Gandhipuram to Chennai</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f5f8;
+            color: var(--text-main);
+        }
+
+        /* Top Modification Bar */
+        .modify-search-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 75px; 
+            z-index: 900;
+        }
+
+        .modify-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .route-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fc;
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .route-point {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .route-point span {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .route-point strong {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .route-arrow {
+            color: var(--text-muted);
+            background: white;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .date-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fc;
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .date-info i { color: var(--text-muted); }
+
+        .btn-modify {
+            background: #d84e55;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-modify:hover { background: #c63a40; }
+
+        /* Main Layout */
+        .results-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        /* Sidebar Filters */
+        .sidebar-filters {
+            width: 260px;
+            flex-shrink: 0;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            height: fit-content;
+        }
+
+        .filter-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 15px;
+            background: #f8f9fc;
+            border: 1px solid #e4e4eb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .filter-btn:hover {
+            border-color: #d84e55;
+            background: #fffafa;
+        }
+
+        .filter-btn.active {
+            border-color: #d84e55;
+            background: #d84e55;
+            color: white;
+        }
+
+        .filter-btn i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            color: inherit;
+        }
+        .filter-btn.active i { color: white; }
+
+        /* Bus List */
+        .bus-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bus-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .bus-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .badge-offer {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: #ffeb3b;
+            color: #8c7300;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: 1px solid #f6d365;
+        }
+
+        .bus-card-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .bus-info-left {
+            max-width: 40%;
+        }
+
+        .operator-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .operator-name i { color: var(--text-muted); font-size: 14px; }
+
+        .bus-type {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .rating-badge {
+            background: #0b9e43;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .rating-count {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: 2px;
+        }
+
+        .bus-journey {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .time-block {
+            text-align: center;
+        }
+        .time-block h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .time-block .loc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .duration-block {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .duration-line {
+            width: 80px;
+            height: 1px;
+            background: #ccc;
+            position: relative;
+        }
+        .duration-line::after, .duration-line::before {
+            content: '';
+            position: absolute;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: #aaa;
+            top: -1.5px;
+        }
+        .duration-line::before { left: 0; }
+        .duration-line::after { right: 0; }
+
+        .bus-price-section {
+            text-align: right;
+        }
+        .price-strike {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-bottom: 2px;
+        }
+        .price-final {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .btn-view-seats {
+            background: #d84e55;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-view-seats:hover {
+            background: #c63a40;
+            box-shadow: 0 4px 10px rgba(216, 78, 85, 0.3);
+        }
+
+        .bus-card-bottom {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #f0f2f5;
+            font-size: 13px;
+        }
+
+        .amenity-tag {
+            background: #f1e6ff;
+            color: #6b21a8;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .refund-tag {
+            background: #e6f7ed;
+            color: #088235;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .seats-left {
+            color: #d84e55;
+            font-weight: 600;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+    </style>
+</head>
+<body class="theme-bus">
+
+    <!-- Global Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-globe-americas"></i> Smart<span>Travel</span>
+            </a>
+            
+            <div class="nav-right">
+                <a href="mainpage.html" class="nav-link"><i class="fas fa-suitcase-rolling"></i> My Trips</a>
+                <a href="#" class="nav-link btn-login" id="loginBtn">Login / Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Refined Search Bar -->
+    <div class="modify-search-bar">
+        <div class="modify-container">
+            <div class="route-info">
+                <div class="route-point">
+                    <span>From</span>
+                    <strong>Gandhipuram</strong>
+                </div>
+                <div class="route-arrow"><i class="fas fa-exchange-alt"></i></div>
+                <div class="route-point">
+                    <span>To</span>
+                    <strong>Chennai</strong>
+                </div>
+            </div>
+            
+            <div class="date-info">
+                <i class="far fa-calendar-alt"></i>
+                <div class="route-point">
+                    <span>Date of Journey</span>
+                    <strong>22 Mar, 2026</strong>
+                </div>
+            </div>
+            
+            <button class="btn-modify">Modify Search</button>
+        </div>
+    </div>
+
+    <!-- Main Results Area -->
+    <div class="results-container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar-filters">
+            <div class="filter-header">Filter buses</div>
+            
+            <div class="filter-group">
+                <button class="filter-btn"><i class="fas fa-star text-bus"></i> Primo Bus (53)</button>
+                <button class="filter-btn"><i class="fas fa-shield-alt text-bus"></i> Free Cancellation (170)</button>
+            </div>
+            
+            <div class="filter-group">
+                <button class="filter-btn active"><i class="fas fa-snowflake"></i> AC (185)</button>
+                <button class="filter-btn"><i class="fas fa-bed"></i> SLEEPER (218)</button>
+                <button class="filter-btn"><i class="fas fa-chair"></i> SEATER (109)</button>
+                <button class="filter-btn"><i class="fas fa-wind"></i> NONAC (43)</button>
+            </div>
+            
+            <div class="filter-group">
+                <button class="filter-btn"><i class="fas fa-moon"></i> 18:00-24:00 (199)</button>
+                <button class="filter-btn"><i class="fas fa-sun"></i> 06:00-12:00 (16)</button>
+                <button class="filter-btn"><i class="fas fa-thumbs-up"></i> High Rated Buses (191)</button>
+                <button class="filter-btn"><i class="fas fa-map-marker-alt"></i> Live Tracking (173)</button>
+            </div>
+        </aside>
+
+        <!-- Bus Listings -->
+        <main class="bus-list">
+
+            <!-- Card 1 -->
+            <div class="bus-card">
+                <div class="badge-offer">Exclusive ₹150 OFF</div>
+                <div class="bus-card-top">
+                    <div class="bus-info-left">
+                        <div class="operator-name">THAMARAI BUS TRANSPORTS <i class="fas fa-shield-alt"></i></div>
+                        <div class="bus-type">Bharat Benz A/C Sleeper (2+1)</div>
+                        <div>
+                            <span class="rating-badge"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="rating-count">1058 Reviews</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-journey">
+                        <div class="time-block">
+                            <h3>21:05</h3>
+                            <div class="loc">Gandhipuram</div>
+                        </div>
+                        <div class="duration-block">
+                            <span>9h 45m</span>
+                            <div class="duration-line"></div>
+                        </div>
+                        <div class="time-block">
+                            <h3>06:50</h3>
+                            <div class="loc">Chennai</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-price-section">
+                        <div class="price-strike">₹2,249</div>
+                        <div class="price-final">₹2,099</div>
+                        <button class="btn-view-seats">View seats</button>
+                        <div class="seats-left">21 Seats Left</div>
+                    </div>
+                </div>
+                
+                <div class="bus-card-bottom">
+                    <span class="amenity-tag">New Bus</span>
+                    <span class="refund-tag">Free date change</span>
+                    <span style="color: var(--text-muted); margin-left: auto;">Minimum 10% off on return ticket</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bus-card">
+                <div class="badge-offer">Exclusive ₹150 OFF</div>
+                <div class="bus-card-top">
+                    <div class="bus-info-left">
+                        <div class="operator-name">THAMARAI BUS TRANSPORTS <i class="fas fa-shield-alt"></i></div>
+                        <div class="bus-type">Bharat Benz A/C Sleeper (2+1)</div>
+                        <div>
+                            <span class="rating-badge"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="rating-count">923 Reviews</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-journey">
+                        <div class="time-block">
+                            <h3>21:35</h3>
+                            <div class="loc">Gandhipuram</div>
+                        </div>
+                        <div class="duration-block">
+                            <span>8h 55m</span>
+                            <div class="duration-line"></div>
+                        </div>
+                        <div class="time-block">
+                            <h3>06:30</h3>
+                            <div class="loc">Chennai</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-price-section">
+                        <div class="price-strike">₹2,249</div>
+                        <div class="price-final">₹2,099</div>
+                        <button class="btn-view-seats">View seats</button>
+                        <div class="seats-left">20 Seats Left</div>
+                    </div>
+                </div>
+                
+                <div class="bus-card-bottom" style="background: transparent; border: none; padding: 0;">
+                    <a href="#" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Why book this bus?</a>
+                    <a href="#" style="color: #1c326b; font-weight: 500; text-decoration: none;">Boarding/Dropping Points</a>
+                    <a href="#" style="color: #1c326b; font-weight: 500; text-decoration: none;">Cancellation Policies</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bus-card">
+                <div class="bus-card-top">
+                    <div class="bus-info-left">
+                        <div class="operator-name">SVT TRANZ <i class="fas fa-shield-alt"></i></div>
+                        <div class="bus-type">Bharat Benz A/C Sleeper (2+1)</div>
+                        <div>
+                            <span class="rating-badge"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="rating-count">817 Reviews</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-journey">
+                        <div class="time-block">
+                            <h3>21:15</h3>
+                            <div class="loc">Gandhipuram</div>
+                        </div>
+                        <div class="duration-block">
+                            <span>9h 20m</span>
+                            <div class="duration-line"></div>
+                        </div>
+                        <div class="time-block">
+                            <h3>06:35</h3>
+                            <div class="loc">Chennai</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-price-section">
+                        <div class="price-final">₹2,026</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: -10px; margin-bottom: 5px;">Onwards</div>
+                        <button class="btn-view-seats">View seats</button>
+                        <div class="seats-left" style="color: #d84e55;">1 Seat Left</div>
+                    </div>
+                </div>
+                <div class="bus-card-bottom">
+                    <span class="refund-tag">Free date change</span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bus-card">
+                <div class="badge-offer">Try new 10% OFF</div>
+                <div class="bus-card-top">
+                    <div class="bus-info-left">
+                        <div class="operator-name">City Travels <span style="background: #eee; font-size: 10px; padding: 2px 4px; border-radius: 4px; color: #555;">Ad</span></div>
+                        <div class="bus-type">Bharat Benz A/C Sleeper (2+1)</div>
+                        <div>
+                            <span class="rating-badge" style="background:#f5a623;"><i class="fas fa-star"></i> 4.7</span>
+                            <span class="rating-count">298 Reviews</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-journey">
+                        <div class="time-block">
+                            <h3>20:50</h3>
+                            <div class="loc">Gandhipuram</div>
+                        </div>
+                        <div class="duration-block">
+                            <span>9h 40m</span>
+                            <div class="duration-line"></div>
+                        </div>
+                        <div class="time-block">
+                            <h3>06:30</h3>
+                            <div class="loc">Chennai</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bus-price-section">
+                        <div class="price-strike">₹1,899</div>
+                        <div class="price-final">₹1,709</div>
+                        <button class="btn-view-seats">View seats</button>
+                        <div class="seats-left">4 Seats Left</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Handle "View seats" button clicks
+        const viewSeatsBtns = document.querySelectorAll('.btn-view-seats');
+        viewSeatsBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const card = btn.closest('.bus-card');
+                if (card) {
+                    const operatorNameElem = card.querySelector('.operator-name');
+                    let busName = 'SMART TRAVELS';
+                    if (operatorNameElem && operatorNameElem.childNodes.length > 0) {
+                        busName = operatorNameElem.childNodes[0].nodeValue.trim();
+                    }
+                    
+                    const busTypeElem = card.querySelector('.bus-type');
+                    const busType = busTypeElem ? busTypeElem.textContent.trim() : 'A/C Sleeper';
+                    
+                    const times = card.querySelectorAll('.time-block h3');
+                    const departure = times.length > 0 ? times[0].textContent : '';
+                    const arrival = times.length > 1 ? times[1].textContent : '';
+                    
+                    sessionStorage.setItem('selectedBusName', busName);
+                    sessionStorage.setItem('selectedBusType', busType);
+                    sessionStorage.setItem('selectedBusTime', `${departure} - ${arrival} • 22 Mar 2026`);
+                }
+
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                btn.style.opacity = '0.9';
+                
+                setTimeout(() => {
+                    window.location.href = 'seat-selection.html';
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats </title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d84e55;
+            --bg: #f4f5f8;
+            --text-main: #2b2b3c;
+            --text-muted: #7e7e8c;
+            --border: #e4e4eb;
+            --seat-available: #22c55e;
+            --seat-sold: #e2e8f0;
+            --seat-women: #fbcfe8;
+            --seat-men: #bfdbfe;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Top Navigation Header */
+        .header-top {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+        .close-btn:hover { color: var(--primary); }
+
+        .route { display: flex; align-items: center; gap: 10px; }
+        .route i { color: var(--text-muted); font-size: 14px; }
+
+        .offer-tag {
+            background: #ffeb3b;
+            color: #8c7300;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        /* Stepper */
+        .stepper {
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .step {
+            padding-bottom: 15px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-muted);
+            position: relative;
+        }
+        .step.active {
+            color: var(--primary);
+        }
+        .step.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Main Content Layout */
+        .main-container {
+            max-width: 1300px;
+            margin: 30px auto;
+            display: flex;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        /* Left side: Seat Layout */
+        .seat-layout-section {
+            display: flex;
+            gap: 30px;
+        }
+
+        .deck {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            width: 200px;
+        }
+
+        .deck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .deck-header i { font-size: 20px; color: #cbd5e1; }
+
+        .seats-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+        }
+        
+        .isle { width: 100%; display: flex; flex-direction: column; gap: 15px; }
+        .row-double { display: flex; gap: 10px; }
+
+        .seat {
+            width: 35px;
+            height: 75px;
+            border: 1px solid var(--seat-available);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4px;
+        }
+        .seat:hover:not(.sold) { background: #f0fdf4; border-color: #16a34a; }
+
+        .seat-pillow {
+            height: 8px;
+            border: 1px solid var(--seat-available);
+            border-radius: 3px;
+            width: 80%;
+            margin: 0 auto;
+        }
+        .seat-price {
+            font-size: 10px;
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Seat Types */
+        .seat.sold {
+            background: var(--seat-sold);
+            border-color: #cbd5e1;
+            cursor: not-allowed;
+            color: #94a3b8;
+        }
+        .seat.sold .seat-pillow { border-color: #cbd5e1; }
+        .seat.sold .seat-price { visibility: hidden; }
+
+        .seat.women { background: var(--seat-women); border-color: #f472b6; }
+        .seat.women .seat-pillow { border-color: #f472b6; }
+
+        .seat.men { background: var(--seat-men); border-color: #60a5fa; }
+        .seat.men .seat-pillow { border-color: #60a5fa; }
+        
+        .pass-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px;
+            opacity: 0.5;
+        }
+        .seat.sold .pass-icon.fa-user { color: #94a3b8; }
+        .seat.women .pass-icon.fa-female { color: #db2777; opacity: 1; }
+        .seat.men .pass-icon.fa-male { color: #2563eb; opacity: 1; }
+
+        /* Right Side: Details */
+        .details-section {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bus-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .bus-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .bus-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .bus-info {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .rating-box {
+            background: #0b9e43;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .rating-score { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 5px;}
+        .rating-reviews { font-size: 11px; margin-top: 2px; }
+
+        .photos-gallery {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .photos-gallery img {
+            width: 200px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Tabs inside right panel */
+        .info-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+        .info-tab {
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .info-tab.active {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Info Content */
+        .info-content {
+            flex: 1;
+        }
+        .info-content h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .feature-list-container {
+            border: 1px solid var(--border);
+            background: white;
+            border-top: none; /* Align smoothly with tabs */
+        }
+        .feature-list-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f2f5;
+            cursor: pointer;
+        }
+        .feature-list-item:hover { background: #f8f9fc; }
+        .feature-list-item:last-child { border-bottom: none; }
+        
+        .feature-icon-wrapper {
+            width: 30px;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: var(--text-main);
+            position: relative;
+        }
+        .feature-text-content { flex: 1; overflow: hidden; }
+        .feature-title { font-size: 15px; font-weight: 400; color: var(--text-main); }
+        .feature-subtitle {
+            font-size: 13px; color: var(--text-muted); margin-top: 4px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .feature-arrow { font-size: 14px; color: var(--text-main); }
+
+        /* Floating action bar (bottom right container inside details for purchasing or selecting) */
+        .selection-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .seat-prompt {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .btn-continue {
+            background: var(--border);
+            color: var(--text-muted);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: not-allowed;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-continue.active {
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+        }
+        .btn-continue.active:hover {
+            background: #c63a40;
+        }
+
+        /* Hide scrollbar for gallery */
+        .photos-gallery::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="header-left">
+            <a href="bus-results.html" class="close-btn"><i class="fas fa-times"></i></a>
+            <div class="route">
+                <span>Gandhipuram</span>
+                <i class="fas fa-arrow-right"></i>
+                <span>Chennai</span>
+            </div>
+        </div>
+        <div class="offer-tag">Exclusive ₹150 OFF</div>
+    </header>
+
+    <div class="stepper">
+        <div class="step active">1. Select seats</div>
+        <div class="step">2. Board/Drop point</div>
+        <div class="step">3. Passenger Info</div>
+    </div>
+
+    <div class="main-container">
+        
+        <!-- Left: Seats -->
+        <div class="seat-layout-section">
+            
+            <!-- Lower Deck -->
+            <div class="deck">
+                <div class="deck-header">
+                    <span>Lower deck</span>
+                    <i class="fas fa-steering-wheel"></i>
+                </div>
+                
+                <div class="seats-grid">
+                    <div class="isle">
+                        <!-- Left single column seats -->
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1449</div>
+                        </div>
+                        <div class="seat sold">
+                            <i class="fas fa-user pass-icon"></i>
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price" style="visibility: visible;">Sold</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1449</div>
+                        </div>
+                        <div class="seat sold">
+                            <i class="fas fa-user pass-icon"></i>
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price" style="visibility: visible;">Sold</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1449</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1449</div>
+                        </div>
+                    </div>
+                    
+                    <div class="isle">
+                        <!-- Right double column seats -->
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹1049</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹1049</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat sold">
+                                <i class="fas fa-user pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible;">Sold</div>
+                            </div>
+                            <div class="seat sold">
+                                <i class="fas fa-user pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible;">Sold</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat women">
+                                <i class="fas fa-female pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible; color: #db2777;">Sold</div>
+                            </div>
+                            <div class="seat women">
+                                <i class="fas fa-female pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible; color: #db2777;">Sold</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat sold">
+                                <i class="fas fa-user pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible;">Sold</div>
+                            </div>
+                            <div class="seat sold">
+                                <i class="fas fa-user pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible;">Sold</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹1049</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹1049</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹1049</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹1049</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upper Deck -->
+            <div class="deck">
+                <div class="deck-header">
+                    <span>Upper deck</span>
+                </div>
+                
+                <div class="seats-grid">
+                    <div class="isle">
+                        <!-- Left single column seats -->
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1249</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1249</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1249</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1249</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1249</div>
+                        </div>
+                        <div class="seat">
+                            <div class="seat-pillow"></div>
+                            <div class="seat-price">₹1249</div>
+                        </div>
+                    </div>
+                    
+                    <div class="isle">
+                        <!-- Right double column seats -->
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat women">
+                                <i class="fas fa-female pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible; color: #db2777;">Sold</div>
+                            </div>
+                            <div class="seat women">
+                                <i class="fas fa-female pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible; color: #db2777;">Sold</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                            <div class="seat">
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price">₹929</div>
+                            </div>
+                        </div>
+                        <div class="row-double">
+                            <div class="seat sold">
+                                <i class="fas fa-user pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible;">Sold</div>
+                            </div>
+                            <div class="seat men">
+                                <i class="fas fa-male pass-icon"></i>
+                                <div class="seat-pillow"></div>
+                                <div class="seat-price" style="visibility: visible; color: #2563eb;">₹879</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Right: Bus Info -->
+        <div class="details-section">
+            <div class="bus-header">
+                <div>
+                    <div class="bus-title">THAMARAI BUS TRANSPORTS</div>
+                    <div class="bus-subtitle">21:05 - 06:50 • Wed 25 Mar</div>
+                    <div class="bus-info">Bharat Benz A/C Sleeper (2+1)</div>
+                </div>
+                <div class="rating-box">
+                    <div class="rating-score"><i class="fas fa-star"></i> 4.9</div>
+                    <div class="rating-reviews">1058</div>
+                </div>
+            </div>
+
+            <div class="photos-gallery">
+                <img src="bus outside view.jpeg" alt="Bus front view">
+                <img src="Luxurious & comfortable interiors.jpg" alt="Bus side view">
+                <img src="night view.webp" alt="Bus night view">
+            </div>
+
+            <div class="info-tabs">
+                <div class="info-tab active">Why book this bus?</div>
+                <div class="info-tab">Bus route</div>
+                <div class="info-tab">Boarding point</div>
+                <div class="info-tab">Dropping point</div>
+                <div class="info-tab">Rest stops</div>
+            </div>
+
+            <div class="info-content">
+                <div class="feature-list-container">
+                    <div class="feature-list-item" style="cursor: default;">
+                        <div class="feature-icon-wrapper"><i class="fas fa-female"></i></div>
+                        <div class="feature-text-content"><div class="feature-title">Highly rated by women</div></div>
+                    </div>
+                    
+                    <div class="feature-list-item" style="cursor: default;">
+                        <div class="feature-icon-wrapper"><i class="fas fa-hourglass-half" style="color: #64748b;"></i></div>
+                        <div class="feature-text-content"><div class="feature-title">Free date change</div></div>
+                    </div>
+
+                    <div class="feature-list-item" style="cursor: default;">
+                        <div class="feature-icon-wrapper"><i class="far fa-clock" style="color: #64748b;"></i></div>
+                        <div class="feature-text-content"><div class="feature-title">On Time</div></div>
+                    </div>
+
+                    <div class="feature-list-item">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-certificate" style="color: #ef4444; font-size: 24px;"></i>
+                            <i class="fas fa-percent" style="position: absolute; font-size: 10px; color: white;"></i>
+                        </div>
+                        <div class="feature-text-content">
+                            <div class="feature-title">Exclusive</div>
+                            <div class="feature-subtitle">Get INR 150.0 Extra OFF...</div>
+                        </div>
+                        <div class="feature-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+
+                    <div class="feature-list-item">
+                        <div class="feature-icon-wrapper"><i class="fas fa-sync-alt" style="color: #64748b;"></i></div>
+                        <div class="feature-text-content">
+                            <div class="feature-title">Unlock Return Trip Promo</div>
+                            <div class="feature-subtitle">Book now and Unlock min. 10% OFF on your next Chennai to...</div>
+                        </div>
+                        <div class="feature-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+
+                    <div class="feature-list-item">
+                        <div class="feature-icon-wrapper"><i class="fas fa-route" style="color: #334155;"></i></div>
+                        <div class="feature-text-content">
+                            <div class="feature-title">Live Tracking</div>
+                            <div class="feature-subtitle">You can now track your bus and plan your commute to the boarding...</div>
+                        </div>
+                        <div class="feature-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+
+                    <div class="feature-list-item">
+                        <div class="feature-icon-wrapper"><i class="fas fa-ticket-alt" style="color: #3b82f6;"></i></div>
+                        <div class="feature-text-content">
+                            <div class="feature-title">Flexi Ticket</div>
+                            <div class="feature-subtitle">Change your travel date for free up to 8 hours before the depature. Ge...</div>
+                        </div>
+                        <div class="feature-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="selection-footer">
+                <div class="seat-prompt">Click on an available seat to proceed with your transaction.</div>
+                <button class="btn-continue" id="continueBtn">Continue</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script to make seats interactive -->
+    <script>
+        const seats = document.querySelectorAll('.seat:not(.sold):not(.women):not(.men)');
+        const continueBtn = document.getElementById('continueBtn');
+        const seatPrompt = document.querySelector('.seat-prompt');
+        let selectedSeats = 0;
+        let totalAmount = 0;
+
+        seats.forEach(seat => {
+            seat.addEventListener('click', () => {
+                const priceElem = seat.querySelector('.seat-price');
+                const priceText = priceElem ? priceElem.textContent.replace('₹', '').trim() : '0';
+                const price = parseInt(priceText) || 0;
+
+                seat.classList.toggle('selected');
+                if (seat.classList.contains('selected')) {
+                    seat.style.backgroundColor = '#22c55e';
+                    seat.style.borderColor = '#16a34a';
+                    seat.style.color = '#fff';
+                    if (priceElem) priceElem.style.color = '#fff';
+                    const icon = document.createElement('i');
+                    icon.className = 'fas fa-check pass-icon';
+                    icon.style.color = 'white';
+                    icon.style.opacity = '1';
+                    seat.appendChild(icon);
+                    selectedSeats++;
+                    totalAmount += price;
+                } else {
+                    seat.style.backgroundColor = '';
+                    seat.style.borderColor = '';
+                    seat.style.color = '';
+                    if (priceElem) priceElem.style.color = '';
+                    const icon = seat.querySelector('.pass-icon');
+                    if(icon) icon.remove();
+                    selectedSeats--;
+                    totalAmount -= price;
+                }
+
+                if (selectedSeats > 0) {
+                    continueBtn.classList.add('active');
+                    continueBtn.textContent = `Continue`;
+                    seatPrompt.innerHTML = `<strong>${selectedSeats} Seat(s) Selected</strong><br><span style="color:var(--text-main); font-size: 20px; font-weight:800;">Total: ₹${totalAmount}</span>`;
+                } else {
+                    continueBtn.classList.remove('active');
+                    continueBtn.textContent = 'Continue';
+                    seatPrompt.textContent = 'Click on an available seat to proceed with your transaction.';
+                }
+            });
+        });
+
+        // Navigation on continue
+        continueBtn.addEventListener('click', () => {
+            if (continueBtn.classList.contains('active')) {
+                sessionStorage.setItem('selectedSeats', selectedSeats);
+                sessionStorage.setItem('totalAmount', totalAmount);
+                window.location.href = 'board-drop.html';
+            }
+        });
+
+        // Tabs logic in details section
+        const tabs = document.querySelectorAll('.info-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Load dynamic bus info
+        document.addEventListener('DOMContentLoaded', () => {
+            const busName = sessionStorage.getItem('selectedBusName');
+            const busType = sessionStorage.getItem('selectedBusType');
+            const busTime = sessionStorage.getItem('selectedBusTime');
+            
+            if (busName) document.querySelector('.bus-title').textContent = busName;
+            if (busType) document.querySelector('.bus-info').textContent = busType;
+            if (busTime) document.querySelector('.bus-subtitle').textContent = busTime;
+        });
+    </script>
+
+</body>
+</html>

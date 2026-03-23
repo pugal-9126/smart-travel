@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Search Results</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="hotel-style.css">
+</head>
+<body>
+
+    <!-- Modifier Search Header -->
+    <header class="hotel-header">
+        <div class="header-container">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i></button>
+            <div class="search-fields">
+                <div class="field-box">
+                    <i class="fas fa-search icon"></i>
+                    <div class="field-text">
+                        <span class="label">City, Area or Property</span>
+                        <div class="value" id="hotel-city">Mumbai, Maharashtra</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="field-box">
+                    <i class="far fa-calendar-alt icon"></i>
+                    <div class="field-text">
+                        <span class="label">Check In - Check Out</span>
+                        <div class="value" id="hotel-dates">22 Mar - 24 Mar 2026</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="field-box">
+                    <i class="fas fa-user-friends icon"></i>
+                    <div class="field-text">
+                        <span class="label">Rooms & Guests</span>
+                        <div class="value">1 Room, 2 Adults</div>
+                    </div>
+                </div>
+                
+                <button class="btn-search-update">Update</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="hotel-content">
+        <div class="content-wrapper">
+            
+            <!-- Sidebar Filters -->
+            <aside class="sidebar-filters">
+                <div class="filter-map">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=600&h=300" alt="Map View" class="map-bg">
+                    <button class="btn-map"><i class="fas fa-map-marked-alt"></i> View on Map</button>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>Popular Filters</h3>
+                    <label class="checkbox-container">Free Cancellation
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">Breakfast Included
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">5 Star
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Price per night</h3>
+                    <div class="price-slider">
+                        <!-- Simulated slider UI -->
+                        <div class="slider-track">
+                            <div class="slider-fill"></div>
+                            <div class="slider-handle left"></div>
+                            <div class="slider-handle right"></div>
+                        </div>
+                        <div class="price-range-labels">
+                            <span>₹1000</span>
+                            <span>₹10000+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section border-none">
+                    <h3>Star Category</h3>
+                    <div class="star-rating-filter">
+                        <button class="star-btn">5<i class="fas fa-star"></i></button>
+                        <button class="star-btn">4<i class="fas fa-star"></i></button>
+                        <button class="star-btn active">3<i class="fas fa-star"></i></button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Results List -->
+            <section class="results-layout">
+                <div class="results-header">
+                    <h2>300+ properties found</h2>
+                    <div class="sort-by">
+                        <span>Sort by:</span>
+                        <select>
+                            <option>Popularity</option>
+                            <option>Price - Low to High</option>
+                            <option>Price - High to Low</option>
+                            <option>User Rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hotel Card 1 -->
+                <div class="hotel-card">
+                    <div class="card-image">
+                        <img src="hotel1.jpg" alt="Hotel">
+                        <div class="badge-favorite"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="card-details">
+                        <div class="hotel-header">
+                            <div class="title-wrap">
+                                <h3>The Grand Horizon Resort</h3>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <span class="score">4.8</span>
+                                <span class="reviews">Excellent (1.2k+ reviews)</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> City Center • 2.5 km from Airport</p>
+                        
+                        <div class="amenities">
+                            <span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span class="amenity"><i class="fas fa-swimming-pool"></i> Pool</span>
+                            <span class="amenity"><i class="fas fa-spa"></i> Spa</span>
+                            <span class="amenity"><i class="fas fa-mug-hot"></i> Breakfast included</span>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="price-info">
+                                <span class="original-price">₹12,000</span>
+                                <div class="current-price-wrap">
+                                    <span class="currency">₹</span>
+                                    <span class="amount">8,500</span>
+                                    <span class="per-night">/ night</span>
+                                </div>
+                                <span class="taxes">+ ₹1,020 taxes & fees</span>
+                            </div>
+                            <button class="btn-book">Select Room</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel Card 2 -->
+                <div class="hotel-card">
+                    <div class="card-image">
+                        <img src="hotel 2" alt="Hotel">
+                    </div>
+                    <div class="card-details">
+                        <div class="hotel-header">
+                            <div class="title-wrap">
+                                <h3>Oasis Executive Suites</h3>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <span class="score">4.2</span>
+                                <span class="reviews">Very Good (850 reviews)</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Business District • 500m from Station</p>
+                        
+                        <div class="amenities">
+                            <span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span class="amenity"><i class="fas fa-dumbbell"></i> Gym</span>
+                            <span class="amenity"><i class="fas fa-parking"></i> Free Parking</span>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="price-info">
+                                <div class="current-price-wrap">
+                                    <span class="currency">₹</span>
+                                    <span class="amount">4,200</span>
+                                    <span class="per-night">/ night</span>
+                                </div>
+                                <span class="taxes">+ ₹504 taxes & fees</span>
+                            </div>
+                            <button class="btn-book">Select Room</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <div class="card-image">
+                        <img src="hotel 3.jpg" alt="Hotel">
+                    </div>
+                    <div class="card-details">
+                        <div class="hotel-header">
+                            <div class="title-wrap">
+                                <h3>Breeze Residency</h3>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <span class="score">4.2</span>
+                                <span class="reviews">Very Good (2550 reviews)</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Business District • 500m from Station</p>
+                        
+                        <div class="amenities">
+                            <span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span class="amenity"><i class="fas fa-dumbbell"></i> Gym</span>
+                            <span class="amenity"><i class="fas fa-parking"></i> Free Parking</span>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="price-info">
+                                <div class="current-price-wrap">
+                                    <span class="currency">₹</span>
+                                    <span class="amount">1,400</span>
+                                    <span class="per-night">/ night</span>
+                                </div>
+                                <span class="taxes">+ ₹604 taxes & fees</span>
+                            </div>
+                            <button class="btn-book">Select Room</button>
+                        </div>
+                    </div>
+                </div><div class="hotel-card">
+                    <div class="card-image">
+                        <img src="hotel 4.jpg" alt="Hotel">
+                    </div>
+                    <div class="card-details">
+                        <div class="hotel-header">
+                            <div class="title-wrap">
+                                <h3>Courtyard by Marriott</h3>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <span class="score">4.2</span>
+                                <span class="reviews">Very Good (1050 reviews)</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Business District • 500m from Station</p>
+                        
+                        <div class="amenities">
+                            <span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span class="amenity"><i class="fas fa-dumbbell"></i> Gym</span>
+                            <span class="amenity"><i class="fas fa-parking"></i> Free Parking</span>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="price-info">
+                                <div class="current-price-wrap">
+                                    <span class="currency">₹</span>
+                                    <span class="amount">2,200</span>
+                                    <span class="per-night">/ night</span>
+                                </div>
+                                <span class="taxes">+ ₹304 taxes & fees</span>
+                            </div>
+                            <button class="btn-book">Select Room</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <div class="card-image">
+                        <img src="hotel5.jpg" alt="Hotel">
+                    </div>
+                    <div class="card-details">
+                        <div class="hotel-header">
+                            <div class="title-wrap">
+                                <h3>Hotel Blossoms</h3>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="rating-box">
+                                <span class="score">4.2</span>
+                                <span class="reviews">Very Good (950 reviews)</span>
+                            </div>
+                        </div>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Business District • 500m from Station</p>
+                        
+                        <div class="amenities">
+                            <span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span class="amenity"><i class="fas fa-dumbbell"></i> Gym</span>
+                            <span class="amenity"><i class="fas fa-parking"></i> Free Parking</span>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="price-info">
+                                <div class="current-price-wrap">
+                                    <span class="currency">₹</span>
+                                    <span class="amount">1,200</span>
+                                    <span class="per-night">/ night</span>
+                                </div>
+                                <span class="taxes">+ ₹204 taxes & fees</span>
+                            </div>
+                            <button class="btn-book">Select Room</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

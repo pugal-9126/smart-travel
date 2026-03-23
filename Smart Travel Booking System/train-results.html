@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Search Results</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="train-style.css">
+</head>
+<body>
+
+    <!-- Header / Modifier Search Section -->
+    <header class="modify-search-header">
+        <div class="header-container">
+            <div class="search-fields">
+                <div class="field-box">
+                    <i class="fas fa-train icon"></i>
+                    <div class="field-text">
+                        <span class="label">Source</span>
+                        <div class="value">Coimbatore Jn - CBE</div>
+                    </div>
+                </div>
+                
+                <div class="swap-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                
+                <div class="field-box">
+                    <i class="fas fa-train icon"></i>
+                    <div class="field-text">
+                        <span class="label">Destination</span>
+                        <div class="value">Mgr Chennai Ctl - MAS</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="field-box date-box">
+                    <i class="far fa-calendar-alt icon"></i>
+                    <div class="field-text">
+                        <span class="label">Date of journey</span>
+                        <div class="value">24 Mar, 2026</div>
+                    </div>
+                </div>
+                
+                <div class="quick-dates">
+                    <button class="date-btn">Tomorrow</button>
+                    <button class="date-btn">Day After</button>
+                </div>
+                
+                <button class="btn-search-submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <!-- Tabs Below Search -->
+        <div class="sub-tabs-container">
+            <div class="sub-tab active">
+                <i class="fas fa-train"></i> Train
+            </div>
+            <div class="sub-tab">
+                <i class="fas fa-bus"></i> Bus
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="page-content">
+       
+        <!-- Right Content (Results List) -->
+        <section class="results-list">
+            
+            <!-- Result Card 1 -->
+            <div class="train-card">
+                <div class="card-header">
+                    <div class="train-name"><span class="train-no">12674</span> Cheran Sf Exp</div>
+                    <div class="running-days">M T W T F S S</div>
+                </div>
+                <div class="card-body">
+                    <div class="time-row">
+                        <div class="time-block left">
+                            <h2 class="time">10:50 PM</h2>
+                            <p class="station">Coimbatore Jn (CBE)</p>
+                        </div>
+                        <div class="duration-block">
+                            <span class="line"></span>
+                            <span class="duration">08h 10min</span>
+                            <span class="line"></span>
+                        </div>
+                        <div class="time-block right">
+                            <h2 class="time">07:00 AM</h2>
+                            <p class="station">Mgr Chennai Ctl (MAS)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="class-options">
+                        <!-- Option 1 -->
+                        <div class="class-box waitlist">
+                            <div class="box-header">
+                                <span class="class-name">SL</span>
+                                <span class="price">₹340</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">GNWL 56</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">15 mins ago</div>
+                        </div>
+                        <!-- Option 2 -->
+                        <div class="class-box waitlist">
+                            <div class="box-header">
+                                <span class="class-name">3A</span>
+                                <span class="price">₹855</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">GNWL 27</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">30 mins ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Card 2 -->
+            <div class="train-card">
+                <div class="card-header">
+                    <div class="train-name"><span class="train-no">12672</span> Nilagiri Sf Exp</div>
+                    <div class="running-days">M T W T F S S</div>
+                </div>
+                <div class="card-body">
+                    <div class="time-row">
+                        <div class="time-block left">
+                            <h2 class="time">10:25 PM</h2>
+                            <p class="station">Coimbatore Jn (CBE)</p>
+                        </div>
+                        <div class="duration-block">
+                            <span class="line"></span>
+                            <span class="duration">08h 00min</span>
+                            <span class="line"></span>
+                        </div>
+                        <div class="time-block right">
+                            <h2 class="time">06:25 AM</h2>
+                            <p class="station">Mgr Chennai Ctl (MAS)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="class-options">
+                        <div class="class-box waitlist">
+                            <div class="box-header">
+                                <span class="class-name">SL</span>
+                                <span class="price">₹340</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">GNWL 43</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">1 hr ago</div>
+                        </div>
+                        <div class="class-box waitlist">
+                            <div class="box-header">
+                                <span class="class-name">3A</span>
+                                <span class="price">₹855</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">GNWL 22</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">1 hr ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Card 3 -->
+            <div class="train-card">
+                <div class="card-header">
+                    <div class="train-name"><span class="train-no">22638</span> West Coast Sfexp</div>
+                    <div class="running-days">M T W T F S S</div>
+                </div>
+                <div class="card-body">
+                    <div class="time-row">
+                        <div class="time-block left">
+                            <h2 class="time">07:35 AM</h2>
+                            <p class="station">Coimbatore Jn (CBE)</p>
+                        </div>
+                        <div class="duration-block">
+                            <span class="line"></span>
+                            <span class="duration">08h 25 min</span>
+                            <span class="line"></span>
+                        </div>
+                        <div class="time-block right">
+                            <h2 class="time">04:00 PM</h2>
+                            <p class="station">Mgr Chennai Ctl (MAS)</p>
+                            <button class="view-route"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>" width="16" height="16"> View Route</button>
+                        </div>
+                    </div>
+                    
+                    <div class="class-options slider-enabled">
+                        <div class="class-box available">
+                            <div class="badge-tatkal bg-tatkal">Tatkal</div>
+                            <div class="box-header">
+                                <span class="class-name">2A</span>
+                                <span class="price">₹1610</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status green-bold">Available 3</div>
+                            </div>
+                            <div class="box-footer">Few mins ago</div>
+                        </div>
+                        <div class="class-box waitlist">
+                            <div class="box-header">
+                                <span class="class-name">SL</span>
+                                <span class="price">₹340</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">RLWL 70</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">2 hr ago</div>
+                        </div>
+                        <div class="class-box waitlist">
+                            <div class="box-header">
+                                <span class="class-name">3A</span>
+                                <span class="price">₹855</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">RLWL 26</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">1 hr ago</div>
+                        </div>
+                        <div class="class-box waitlist">
+                            <div class="badge-tatkal bg-tatkal">Tatkal</div>
+                            <div class="box-header">
+                                <span class="class-name">3A</span>
+                                <span class="price">₹1170</span>
+                            </div>
+                            <div class="box-content">
+                                <div class="status orange">TQWL 1</div>
+                                <div class="refund-msg green">Confirm or 3X Refund</div>
+                            </div>
+                            <div class="box-footer">30 mins ago</div>
+                        </div>
+                        
+                        <!-- Slide right button overlay -->
+                        <div class="slider-nav right">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="train-card" style="margin-top: 10px;">
+                <div class="card-header">
+                    <div class="train-name"><span class="train-no">22638</span> West Coast Sfexp</div>
+                    <div class="running-days">M T W T F S S</div>
+                </div>
+                <!-- Cut off like the image -->
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

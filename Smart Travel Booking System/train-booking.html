@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Booking Details</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="train-booking-style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="booking-header">
+        <div class="header-container">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i></button>
+            <h1 class="train-title" id="booking-train-title">12676 Kovai Sf Exp</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="booking-layout">
+        <div class="layout-container">
+            
+            <!-- Left Column (Forms) -->
+            <div class="booking-left">
+                
+                <!-- Boarding Station Card -->
+                <div class="booking-card">
+                    <h2 class="card-title">Boarding station</h2>
+                    <p class="card-subtitle">You can board from a different station</p>
+                    
+                    <div class="input-wrapper select-wrapper">
+                        <label>Boarding Station</label>
+                        <select>
+                            <option>Coimbatore Jn (CBE)</option>
+                            <option>Tiruppur (TUP)</option>
+                            <option>Erode Jn (ED)</option>
+                        </select>
+                    </div>
+                    
+                    <p class="boarding-time">Boarding time: Sat 28 Mar <span class="dot">•</span> 03:15 PM</p>
+                </div>
+
+                <!-- IRCTC Username Card -->
+                <div class="booking-card irctc-card">
+                    <div class="irctc-header">
+                        <div>
+                            <h2 class="card-title">IRCTC Username</h2>
+                            <p class="card-subtitle">Required</p>
+                        </div>
+                        <img src="IRCTC.jpg" alt="IRCTC Logo" class="irctc-logo">
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <input type="text" placeholder="IRCTC Username" class="irctc-input">
+                    </div>
+                    
+                    <p class="irctc-hint">Username is case sensitive. Eg- <strong>ABC123</strong> and <strong>abc123</strong> both can be valid IDs and belong to different users.</p>
+                    
+                    <div class="irctc-links">
+                        <a href="#" class="blue-link">Forgot username</a>
+                        <a href="#" class="blue-link mt-2">Create new IRCTC account</a>
+                    </div>
+                </div>
+
+                <!-- Passengers Card -->
+                <div class="booking-card">
+                    <h2 class="card-title" style="margin-bottom: 20px;">Select passengers</h2>
+                    
+                    <div class="passenger-form">
+                        <div class="input-wrapper mb-20">
+                            <input type="text" placeholder="Name" class="p-input">
+                        </div>
+                        
+                        <div class="gender-section mb-20">
+                            <label class="section-label">Gender</label>
+                            <div class="gender-options">
+                                <label class="radio-btn">
+                                    <span>Male</span>
+                                    <input type="radio" name="gender">
+                                    <span class="radio-mark"></span>
+                                </label>
+                                <label class="radio-btn">
+                                    <span>Female</span>
+                                    <input type="radio" name="gender">
+                                    <span class="radio-mark"></span>
+                                </label>
+                                <label class="radio-btn">
+                                    <span>Others</span>
+                                    <input type="radio" name="gender">
+                                    <span class="radio-mark"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="input-wrapper mb-20">
+                            <input type="number" placeholder="Age" class="p-input">
+                        </div>
+                        
+                        <div class="input-wrapper select-wrapper mb-5">
+                            <label>Berth</label>
+                            <select>
+                                <option>No Pref</option>
+                                <option>Lower</option>
+                                <option>Middle</option>
+                                <option>Upper</option>
+                                <option>Side Lower</option>
+                                <option>Side Upper</option>
+                            </select>
+                        </div>
+                        <p class="card-subtitle mb-20" style="font-size: 11px;">Berth Preference not guaranteed</p>
+                        
+                        <button class="btn-add-passenger">Add to passengers list</button>
+                    </div>
+                </div>
+
+                <!-- Contact Details Card -->
+                <div class="booking-card">
+                    <h2 class="card-title">Contact details</h2>
+                    <p class="card-subtitle mb-20">Booking details will be sent to the contact information provided below</p>
+                    
+                    <div class="contact-form">
+                        <div class="input-wrapper">
+                            <input type="email" class="p-input" placeholder="Email ID">
+                        </div>
+                        <div class="input-wrapper" style="margin-top: 15px;">
+                            <input type="tel" class="p-input" placeholder="Mobile Number">
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Right Column (Summary) -->
+            <div class="booking-right">
+                <div class="summary-card">
+                    <h2 class="summary-train-name">Kovai Sf Exp 12676</h2>
+                    <p class="summary-class">Second Seating (2S)</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-row">
+                            <div class="time-col">
+                                <div class="date-text">Sat 28 Mar</div>
+                                <div class="time-text">03:15 PM</div>
+                            </div>
+                            <div class="bullet-col">
+                                <div class="bullet"></div>
+                                <div class="line"></div>
+                            </div>
+                            <div class="station-col">
+                                <div class="station-code">CBE</div>
+                                <div class="station-name">Coimbatore Jn</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-row flex-center">
+                            <div class="duration-text">07 h 30 min</div>
+                        </div>
+                        
+                        <div class="timeline-row pb-0">
+                            <div class="time-col">
+                                <div class="date-text">Sat 28 Mar</div>
+                                <div class="time-text">10:45 PM</div>
+                            </div>
+                            <div class="bullet-col relative">
+                                <div class="line top-line"></div>
+                                <div class="bullet"></div>
+                            </div>
+                            <div class="station-col">
+                                <div class="station-code">MAS</div>
+                                <div class="station-name">Mgr Chennai Ctl</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="availability-badge">
+                        <span class="badge green">Available 203</span>
+                        <span class="quota">2S - GN</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Bar -->
+    <footer class="bottom-booking-bar">
+        <div class="bar-container">
+            <div class="price-info">
+                <div class="price-labels">
+                    <span class="amount-label">Amount</span>
+                    <span class="tax-label">per passenger (excl. tax)</span>
+                </div>
+                <div class="total-price" id="booking-price">₹205</div>
+            </div>
+            <button class="btn-continue">Continue</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

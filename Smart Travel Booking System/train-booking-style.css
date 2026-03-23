@@ -1,0 +1,470 @@
+:root {
+    --bg-light: #f4f5f8;
+    --white: #ffffff;
+    --text-main: #1d1d1d;
+    --text-muted: #7e7e8c;
+    --border-color: #e4e4e4;
+    --red-primary: #d84e55;
+    --blue-link: #345cfb;
+    --green-badge: #0b9e43;
+    --input-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    padding-bottom: 100px; /* Space for bottom bar */
+}
+
+/* Header */
+.booking-header {
+    background-color: var(--white);
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 5px;
+}
+
+.train-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Main Layout */
+.booking-layout {
+    padding: 30px 0;
+}
+
+.layout-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.booking-left {
+    flex: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-right {
+    flex: 1;
+    position: sticky;
+    top: 80px;
+}
+
+/* Cards */
+.booking-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.summary-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Form Inputs */
+.input-wrapper {
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--input-bg);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--blue-link);
+}
+
+.select-wrapper {
+    padding: 5px 15px;
+}
+
+.select-wrapper label {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.select-wrapper select {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 500;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    padding-bottom: 5px;
+}
+
+.select-wrapper::after {
+    content: '\f107';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-main);
+}
+
+.boarding-time {
+    font-size: 13px;
+    color: var(--text-main);
+    margin-top: 15px;
+}
+.dot { margin: 0 5px; color: var(--text-muted); }
+
+/* IRCTC Card specifics */
+.irctc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.irctc-logo {
+    width: 45px;
+    height: auto;
+}
+
+.irctc-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 15px;
+    background: transparent;
+}
+
+.irctc-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.irctc-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 15px;
+}
+
+.blue-link {
+    color: var(--blue-link);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Summary Card right side */
+.summary-train-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+.summary-class {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+
+.timeline {
+    margin-bottom: 30px;
+}
+
+.timeline-row {
+    display: flex;
+    padding-bottom: 25px;
+    position: relative;
+}
+
+.timeline-row.pb-0 { padding-bottom: 0; }
+
+.timeline-row.flex-center {
+    align-items: center;
+    padding-bottom: 0;
+    margin-top: -20px;
+    margin-bottom: 5px;
+}
+
+.time-col {
+    width: 80px;
+    text-align: right;
+    padding-right: 15px;
+}
+
+.date-text { font-size: 11px; color: var(--text-muted); }
+.time-text { font-size: 13px; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+
+.bullet-col {
+    position: relative;
+    width: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.bullet {
+    width: 8px;
+    height: 8px;
+    background-color: #505c6a;
+    border-radius: 50%;
+    z-index: 2;
+    margin-top: 4px;
+}
+
+.line {
+    position: absolute;
+    top: 12px;
+    bottom: -10px;
+    width: 1px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+
+.top-line {
+    top: -20px;
+    bottom: 50%;
+    height: auto;
+}
+
+.duration-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 20px;
+}
+
+.station-col {
+    padding-left: 15px;
+    flex: 1;
+}
+
+.station-code { font-size: 14px; font-weight: 700; color: var(--text-main); }
+.station-name { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+.availability-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.badge.green {
+    background-color: var(--green-badge);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.quota {
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+/* Bottom Bar Fixed */
+.bottom-booking-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    padding: 15px 0;
+    z-index: 200;
+}
+
+.bar-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.price-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.price-labels {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.amount-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.tax-label {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.total-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.btn-continue {
+    background-color: var(--red-primary);
+    color: var(--white);
+    border: none;
+    padding: 12px 60px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-continue:hover {
+    background-color: #c63a40;
+}
+
+@media (max-width: 768px) {
+    .layout-container { flex-direction: column; }
+    .booking-right { position: static; width: 100%; }
+}
+
+/* Passenger Forms & Utilities */
+.mb-5 { margin-bottom: 5px; }
+.mb-20 { margin-bottom: 20px; }
+.mt-15 { margin-top: 15px; }
+
+.p-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 15px;
+    background: transparent;
+    border-radius: 4px;
+}
+
+.section-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.gender-options {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.radio-btn input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+}
+
+.radio-btn input:checked {
+    border-color: var(--text-main);
+}
+
+.radio-btn input:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-main);
+    border-radius: 50%;
+}
+
+.btn-add-passenger {
+    width: 100%;
+    background-color: #e5e5e5;
+    color: #888;
+    border: none;
+    border-radius: 25px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: not-allowed;
+    transition: background 0.2s;
+}
+
+/* For active state later */
+.btn-add-passenger.active {
+    background-color: var(--red-primary);
+    color: var(--white);
+    cursor: pointer;
+}
+

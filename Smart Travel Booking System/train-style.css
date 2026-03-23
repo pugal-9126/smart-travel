@@ -1,0 +1,463 @@
+:root {
+    --text-primary: #1d1d1d;
+    --text-secondary: #7e7e8c;
+    --bg-main: #f0f2f7;
+    --white: #ffffff;
+    --red-primary: #d84e55;
+    --red-light: #ffecec;
+    --blue-link: #345cfb;
+    --border-color: #e4e4e4;
+    --green-text: #0b9e43;
+    --orange-text: #d46313;
+    --tatkal-bg: #ab571f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Header & Search Bar */
+.modify-search-header {
+    background-color: var(--white);
+    padding-top: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.search-fields {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.field-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0px 15px;
+    flex: 1;
+}
+
+.icon {
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.field-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.swap-icon {
+    width: 32px;
+    height: 32px;
+    background: #505c6a;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    margin: 0 -5px;
+    z-index: 2;
+}
+
+.divider {
+    width: 1px;
+    height: 40px;
+    background-color: var(--border-color);
+    margin: 0 10px;
+}
+
+.quick-dates {
+    display: flex;
+    gap: 10px;
+    margin-right: 15px;
+}
+
+.date-btn {
+    background-color: var(--red-light);
+    color: #4a4a4a;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.date-btn:first-child {
+    background-color: #ffdce0;
+}
+
+.btn-search-submit {
+    background-color: var(--red-primary);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+/* Tabs underneath search */
+.sub-tabs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 20px;
+    margin-top: 15px;
+    border-bottom: 2px solid transparent;
+}
+
+.sub-tab {
+    flex: 1;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 3px solid transparent;
+}
+
+.sub-tab.active {
+    border-bottom: 3px solid var(--red-primary);
+}
+
+.sub-tab i {
+    color: var(--text-secondary);
+}
+
+/* Main Layout */
+.page-content {
+    max-width: 1200px;
+    margin: 20px auto;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+    position: relative;
+    /* Yellowish gradient background on the right */
+    background: linear-gradient(to right, #f0f2f7 25%, #fdf6e7 100%);
+    border-radius: 10px;
+}
+
+/* Left Sidebar */
+.sidebar-filters {
+    width: 25%;
+    background: #fafafc;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-chip {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-chip i {color: var(--text-secondary);}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.accordion-item.expanded {
+    border: 1px solid #111;
+    border-radius: 6px;
+    padding: 10px;
+    border-bottom: 1px solid #111;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.accordion-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Right Side - Results List */
+.results-list {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.train-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.train-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.train-no {
+    color: var(--blue-link);
+    text-decoration: underline;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.running-days {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a4a4a;
+    letter-spacing: 2px;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.time-block h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.time-block .station {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.time-block.right {
+    text-align: right;
+    position: relative;
+}
+
+.view-route {
+    background: #ffeaea;
+    color: var(--text-primary);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    top: -35px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.duration-block {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.duration-block .line {
+    width: 40px;
+    height: 1px;
+    background-color: var(--border-color);
+}
+.duration-block .duration {
+    margin: 0 10px;
+}
+
+/* Class options boxes */
+.class-options {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.class-options::-webkit-scrollbar { display: none; }
+
+.class-box {
+    min-width: 160px;
+    border-radius: 8px;
+    background: #fdfaf6;
+    border: 1px solid #e8e8e8;
+    position: relative;
+    cursor: pointer;
+}
+
+.class-box.waitlist {
+    background: linear-gradient(to bottom, #ffece0 0%, #fff 40%);
+    border-color: #ffd6b8;
+}
+
+.class-box.available {
+    background: linear-gradient(to bottom, #d5f7dc 0%, #ebfbf0 40%);
+    border-color: #a7eaaa;
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.box-content {
+    padding: 5px 10px 15px 10px;
+    text-align: center;
+}
+
+.status {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.status.orange { color: var(--orange-text); }
+.status.green-bold { color: #077933; }
+.refund-msg.green { color: var(--green-text); font-size: 11px; }
+
+.box-footer {
+    border-top: 1px solid #eee;
+    text-align: center;
+    padding: 8px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.8);
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.badge-tatkal {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: var(--tatkal-bg);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px 10px 10px 0;
+    font-weight: 600;
+}
+
+.slider-nav.right {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Redrail Confirm Banner */
+.info-banner {
+    background: #fdf1f1;
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.red-tag {
+    background: #d84e55;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.info-text {
+    font-size: 13px;
+    color: #444;
+}

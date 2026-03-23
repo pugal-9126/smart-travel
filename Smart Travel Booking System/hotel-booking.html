@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Details</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="hotel-booking-style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="booking-header">
+        <div class="header-container">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i></button>
+            <h1>Review & Book</h1>
+            <div class="steps-indicator">
+                <span class="step active">1. Guest Details</span>
+                <span class="step-line"></span>
+                <span class="step">2. Payment</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="booking-layout">
+        <div class="layout-container">
+            
+            <!-- Left Side: Forms -->
+            <div class="booking-forms">
+                
+                <!-- Alert Banner -->
+                <div class="alert-banner">
+                    <i class="fas fa-fire"></i>
+                    <div>
+                        <strong>In High Demand!</strong>
+                        <p>This property is usually booked tight. Complete your booking within 10 minutes to secure your dates.</p>
+                    </div>
+                </div>
+
+                <!-- Guest Details Card -->
+                <div class="form-card">
+                    <h2>Guest Details</h2>
+                    <p class="subtitle">Enter the details of the primary guest exactly as it appears on their ID.</p>
+                    
+                    <div class="input-grid mt-20">
+                        <div class="input-wrap">
+                            <label>Title</label>
+                            <select>
+                                <option>Mr.</option>
+                                <option>Ms.</option>
+                                <option>Mrs.</option>
+                            </select>
+                        </div>
+                        <div class="input-wrap span-2">
+                            <label>First Name</label>
+                            <input type="text" placeholder="e.g. John">
+                        </div>
+                        <div class="input-wrap span-2">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="e.g. Doe">
+                        </div>
+                    </div>
+
+                    <div class="input-grid mt-15">
+                        <div class="input-wrap span-full">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="Your booking confirmation will be sent here">
+                        </div>
+                        <div class="input-wrap span-full mt-10">
+                            <label>Mobile Number</label>
+                            <div class="mobile-input">
+                                <select class="country-code">
+                                    <option>+91</option>
+                                    <option>+1</option>
+                                    <option>+44</option>
+                                </select>
+                                <input type="tel" placeholder="Enter mobile number">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Requests Card -->
+                <div class="form-card">
+                    <h2>Special Requests</h2>
+                    <p class="subtitle">Requests are subject to availability and cannot be guaranteed.</p>
+                    
+                    <div class="requests-grid mt-20">
+                        <label class="check-btn">
+                            <input type="checkbox">
+                            <span>Large Bed</span>
+                        </label>
+                        <label class="check-btn">
+                            <input type="checkbox">
+                            <span>Twin Beds</span>
+                        </label>
+                        <label class="check-btn">
+                            <input type="checkbox">
+                            <span>High Floor</span>
+                        </label>
+                        <label class="check-btn">
+                            <input type="checkbox">
+                            <span>Early Check-in</span>
+                        </label>
+                    </div>
+                    
+                    <textarea class="custom-request mt-15" placeholder="Any other requests? (e.g. Late check-out, Airport transfer)"></textarea>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Summary Card -->
+            <div class="booking-summary">
+                <div class="summary-card sticky-card">
+                    <div class="summary-header">
+                        <h3 id="summary-hotel-name">The Grand Horizon Resort</h3>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="room-type">1 x Deluxe King Room</p>
+                    </div>
+                    
+                    <div class="checkin-info">
+                        <div class="in-out">
+                            <span class="label">Check In</span>
+                            <span class="date">22 Mar 2026</span>
+                            <span class="time">14:00</span>
+                        </div>
+                        <div class="nights">
+                            <span>2 Nights</span>
+                        </div>
+                        <div class="in-out text-right">
+                            <span class="label">Check Out</span>
+                            <span class="date">24 Mar 2026</span>
+                            <span class="time">11:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="price-breakdown">
+                        <h4>Price Summary</h4>
+                        <div class="price-row">
+                            <span>Base Price (1 Room x 2 Nights)</span>
+                            <span id="summary-base-price">₹17,000</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Hotel Taxes & Fees (12%)</span>
+                            <span id="summary-taxes">₹2,040</span>
+                        </div>
+                        <div class="price-row discount">
+                            <span>SmartTravel Promo applied</span>
+                            <span>- ₹500</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="price-row total">
+                            <span>Total Amount Payable</span>
+                            <span id="summary-total-price">₹18,540</span>
+                        </div>
+                        <p class="tax-note">inclusive of all taxes</p>
+                    </div>
+                    
+                    <button class="btn-proceed-pay">Proceed to Payment <i class="fas fa-chevron-right ml-5"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

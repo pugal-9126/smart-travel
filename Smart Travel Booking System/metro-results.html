@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro Route & Fare</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="metro-style.css">
+</head>
+<body>
+
+    <!-- Header / Modifier Search Section -->
+    <header class="metro-header">
+        <div class="header-container">
+            <button class="back-btn"><i class="fas fa-arrow-left"></i></button>
+            <div class="route-header-info">
+                <h1 class="route-title">
+                    <span id="metro-src">New Delhi</span>
+                    <i class="fas fa-arrow-right mx-10 text-muted"></i>
+                    <span id="metro-dst">Huda City Centre</span>
+                </h1>
+                <p class="route-subtitle">Showing fastest route matches</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="metro-content">
+        <div class="metro-layout">
+            
+            <!-- Details Card (Left side) -->
+            <div class="metro-details">
+                <!-- Summary Card -->
+                <div class="summary-card">
+                    <div class="highlight-boxes">
+                        <div class="stat-box diff-bg">
+                            <i class="fas fa-rupee-sign stat-icon"></i>
+                            <div class="stat-data">
+                                <span class="stat-value">₹50</span>
+                                <span class="stat-label">Normal Fare</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="far fa-clock stat-icon"></i>
+                            <div class="stat-data">
+                                <span class="stat-value">55 min</span>
+                                <span class="stat-label">Travel Time</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-subway stat-icon"></i>
+                            <div class="stat-data">
+                                <span class="stat-value">25</span>
+                                <span class="stat-label">Stations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Route Map -->
+                <div class="route-timeline-card">
+                    <h2 class="card-heading">Route Timeline</h2>
+                    
+                    <div class="timeline-container">
+                        
+                        <!-- Station Start -->
+                        <div class="timeline-step">
+                            <div class="line-indicator bg-yellow"></div>
+                            <div class="station-dot border-yellow"></div>
+                            <div class="station-info">
+                                <h3 id="line-src">New Delhi</h3>
+                                <p>Board <strong>Yellow Line</strong> towards Huda City Centre</p>
+                            </div>
+                        </div>
+                        
+                        <!-- In between stations skip -->
+                        <div class="timeline-step collapsible">
+                            <div class="line-indicator bg-yellow dashed"></div>
+                            <div class="station-dot small bg-yellow border-none"></div>
+                            <div class="station-info">
+                                <div class="expand-btn">
+                                    <span>23 stops in between</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interchange if any (simulated) -->
+                        <div class="timeline-step">
+                            <div class="line-indicator bg-yellow"></div>
+                            <div class="station-dot interchange"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="station-info">
+                                <h3>Rajiv Chowk (Interchange optional)</h3>
+                                <p>Yellow Line continues</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step collapsible">
+                            <div class="line-indicator bg-yellow dashed last-line"></div>
+                        </div>
+
+                        <!-- Station End -->
+                        <div class="timeline-step end-step">
+                            <div class="station-dot border-yellow"></div>
+                            <div class="station-info">
+                                <h3 id="line-dst">Huda City Centre</h3>
+                                <p>Destination Reached</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Right side Booking panel -->
+            <div class="metro-booking-panel">
+                <div class="booking-card sticky-card">
+                    <h2>Book Metro QR Ticket</h2>
+                    <p class="subtitle">Skip the counter queue by purchasing a mobile QR ticket instantly.</p>
+                    
+                    <div class="ticket-selector">
+                        <div class="pax-control">
+                            <div class="pax-label">
+                                <span class="main">Passengers</span>
+                                <span class="sub">Max 6 per transaction</span>
+                            </div>
+                            <div class="counter-box">
+                                <button class="btn-counter minus"><i class="fas fa-minus"></i></button>
+                                <span class="count-value">1</span>
+                                <button class="btn-counter plus"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fare-calc">
+                        <div class="fare-row">
+                            <span>Base Fare (1x)</span>
+                            <span>₹50</span>
+                        </div>
+                        <div class="fare-row total">
+                            <span>Total Amount</span>
+                            <span class="total-amt">₹50</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-generate-qr"><i class="fas fa-qrcode"></i> Proceed to Pay</button>
+                    <p class="terms">QR tickets are valid for 65 minutes after purchase.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
